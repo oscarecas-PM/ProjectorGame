@@ -1,0 +1,48 @@
+{
+  "name": "Light Switch Scene",
+  "background": "wall",
+  "elements": {
+    "switch": {
+      "type": "switch",
+      "position": [300, 500],
+      "size": [80, 120],
+      "interactive_region": [260, 460, 160, 200],
+      "states": {
+        "off": {
+          "toggle_position": "down",
+          "triggers": {}
+        },
+        "on": {
+          "toggle_position": "up",
+          "triggers": {}
+        }
+      },
+      "initial_state": "off",
+      "transitions": {
+        "off": {"action": "toggle", "next": "on", "triggers": {"lamp": "on"}},
+        "on": {"action": "toggle", "next": "off", "triggers": {"lamp": "off"}}
+      }
+    },
+    "lamp": {
+      "type": "lamp",
+      "position": [960, 200],
+      "size": [200, 300],
+      "interactive_region": null,
+      "states": {
+        "off": {
+          "lit": false,
+          "triggers": {}
+        },
+        "on": {
+          "lit": true,
+          "triggers": {}
+        }
+      },
+      "initial_state": "off",
+      "transitions": {
+        "off": {"action": "on", "next": "on", "triggers": {}},
+        "on": {"action": "off", "next": "off", "triggers": {}}
+      }
+    }
+  }
+}
